@@ -1,0 +1,299 @@
+{
+  "info": {
+    "_postman_id": "75d0a14d-e0c5-4d75-8465-4f8df8b7e4e1",
+    "name": "MotoGP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Cadastro de Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Daniel\",\n  \"email\": \"daniel@email.com\",\n  \"senha\": \"123456\",\n  \"telefone\": \"11999999999\",\n  \"nascimento\": \"2000-10-10\",\n  \"genero\": \"masculino\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/cadastro_de_usuario",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cadastro_de_usuario"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.token) {",
+                  "    pm.collectionVariables.set('token', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"daniel@email.com\",\n  \"senha\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/login_novo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "login_novo"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar Usuario",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/busca_usuario?token={{token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "busca_usuario"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Ver Perfil",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/verperfil?token={{token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "verperfil"
+              ],
+              "query": [
+                {
+                  "key": "token",
+                  "value": "{{token}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Editar Usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{token}}\",\n  \"nome\": \"Daniel Atualizado\",\n  \"email\": \"daniel@email.com\",\n  \"telefone\": \"11999999999\",\n  \"nascimento\": \"2000-10-10\",\n  \"genero\": \"masculino\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/editar_usuario",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "editar_usuario"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Carros",
+      "item": [
+        {
+          "name": "Salvar Carro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.carro && body.carro.id) {",
+                  "    pm.collectionVariables.set('id_carro', body.carro.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelo\": \"agile\",\n  \"ano\": 2011,\n  \"cor\": \"azul\",\n  \"placa\": \"AVC1257\",\n  \"dono\": \"daniel\",\n  \"valor\": \"67897.00\",\n  \"potencia\": 1000,\n  \"fabricante\": \"william\",\n  \"tipo_gasolina\": \"gasolina\",\n  \"sobre\": \"melhor carro\",\n  \"img\": \"2011\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/salva_carro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "salva_carro"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Alterar Carro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_carro\": {{id_carro}},\n  \"modelo\": \"agile\",\n  \"ano\": 2011,\n  \"cor\": \"vermelho\",\n  \"placa\": \"AVC1257\",\n  \"dono\": \"daniel\",\n  \"valor\": \"70000.00\",\n  \"potencia\": 1000,\n  \"fabricante\": \"william\",\n  \"tipo_gasolina\": \"gasolina\",\n  \"sobre\": \"carro atualizado\",\n  \"img\": \"2011\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/alterar_carro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "alterar_carro"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar Carro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_carro\": {{id_carro}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/deletar_carro",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "deletar_carro"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Todos os Carros",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/todos_carros",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "todos_carros"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar por Fabricante",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/vem_carros?fabricante=william",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vem_carros"
+              ],
+              "query": [
+                {
+                  "key": "fabricante",
+                  "value": "william"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "id_carro",
+      "value": "1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
